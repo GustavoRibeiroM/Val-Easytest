@@ -2,7 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#111315">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Viscosidade">
 <title>Controle de Viscosidade - Valgroup</title>
 
 <!-- Fontes do Google: Inter -->
@@ -16,11 +21,6 @@
 <script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
-header img {
-    border-radius: 12px;
-    object-fit: contain;
-}
-
 * { box-sizing: border-box; }
 
 :root {
@@ -72,6 +72,7 @@ header {
 
 header img {
     border-radius: 12px;
+    object-fit: contain;
 }
 
 .eyebrow {
@@ -132,7 +133,6 @@ p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
 
 .tab-content { display: none; animation: fadeIn 0.3s ease; }
 .tab-content.active { display: block; }
-.admin-only { display: none; }
 
 @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -351,6 +351,73 @@ td { padding: 16px; border-bottom: 1px solid #282d31; font-size: 14px; vertical-
 }
 #operatorSuggestionBox:active { background: rgba(16, 185, 129, 0.2); transform: scale(0.99); }
 
+/* BOTÃO E RECADO RETRÁTIL PARA O APRENDIZ */
+.apprentice-wrapper {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.apprentice-toggle-btn {
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.apprentice-toggle-btn:hover {
+    border-color: var(--accent);
+    color: var(--text);
+}
+.apprentice-toggle-btn .lucide {
+    color: var(--accent);
+    width: 18px;
+    height: 18px;
+}
+.apprentice-box {
+    width: 100%;
+    margin-top: 12px;
+    padding: 20px 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 14px;
+    animation: fadeIn 0.25s ease;
+}
+.apprentice-box.hidden {
+    display: none;
+}
+.apprentice-box-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+.apprentice-box-title .lucide {
+    color: var(--accent);
+}
+.apprentice-box p {
+    color: var(--text);
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+.apprentice-box-sign {
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
 /* MODAIS GERAIS */
 .modal-overlay {
     position: fixed;
@@ -448,7 +515,8 @@ body.light-mode .menu-btn-icon { background: #f1f5f9; }
 
 <header>
     <div style="display: flex; align-items: center; gap: 15px;">
-        <img alt="" src="data:image/png;base64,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" />         <div>
+        <img alt="Valgroup" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAS4AAABACAYAAACkyZrdAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAABd1SURBVHhe7Z15XFTl/sc/s7DJFgopItcNFQGXpDBRbmqgJEahgYEbuaQpLj9Lu3g1cSks06ukpUh6ARMVV9wF0xvmghKiSC6oKCgEKDlsM8Movz9iiPOcMyszzEw979eLP87nOWdmzgznc57n+X6f7+E1NDQ0gEKhUEwIPilQKBSKsUONi0KhmBzUuCgUislBjYtCoZgc1LgoFIrJ8f+h+4Y6O0FZ8QAAAABJRU5ErkJggg==" />
+        <div>
             <span class="eyebrow">Valgroup • Controle de Produção</span>
             <h1>Viscosidade de Tintas</h1>
         </div>
@@ -470,8 +538,8 @@ body.light-mode .menu-btn-icon { background: #f1f5f9; }
     <button class="tab-btn" onclick="switchTab('historyTab', this)">
         <i data-lucide="bar-chart-2"></i> Histórico
     </button>
-    <button class="tab-btn admin-only" id="adminTabBtn" onclick="switchTab('databaseTab', this)">
-        <i data-lucide="database"></i> Dados (Admin)
+    <button class="tab-btn" id="databaseTabBtn" onclick="switchTab('databaseTab', this)">
+        <i data-lucide="database"></i> Cadastros
     </button>
 </div>
 
@@ -622,44 +690,71 @@ body.light-mode .menu-btn-icon { background: #f1f5f9; }
     </div>
 </section>
 
-<!-- ABA BASE DE DADOS (APENAS ADMIN) -->
-<section id="databaseTab" class="tab-content admin-only">
-    <h1 style="margin-top:0; margin-bottom:20px;">Gerenciar Opções</h1>
+<!-- ABA BASE DE DADOS / CADASTROS -->
+<section id="databaseTab" class="tab-content">
+    <div style="margin-bottom: 20px;">
+        <h1 style="margin-top:0; margin-bottom:4px;">Gerenciar Opções</h1>
+        <p>Adicione ou remova pedidos, tintas, tamanhos e operadores. As alterações ficam salvas neste aparelho.</p>
+    </div>
     <div class="grid split-screen">
         <div class="card">
-            <h2>Operadores</h2>
+            <h2><i data-lucide="shopping-bag"></i> Pedidos / Clientes</h2>
             <div class="crud-group">
-                <input type="text" id="newOperatorInput" placeholder="Ex: A|104 - João">
-                <button class="primary" onclick="addMasterData('operators', 'newOperatorInput')">Add</button>
-            </div>
-            <ul class="crud-list" id="operatorsList"></ul>
-        </div>
-        <div class="card">
-            <h2>Pedidos / Clientes</h2>
-            <div class="crud-group">
-                <input type="text" id="newOrderInput" placeholder="Ex: Atacadão - Pedido #402">
+                <input type="text" id="newOrderInput" placeholder="Ex: Atacadão - Pedido #402" onkeydown="if(event.key === 'Enter') addMasterData('orders', 'newOrderInput')">
                 <button class="primary" onclick="addMasterData('orders', 'newOrderInput')">Add</button>
             </div>
             <ul class="crud-list" id="ordersList"></ul>
         </div>
         <div class="card">
-            <h2>Tamanhos</h2>
+            <h2><i data-lucide="droplet"></i> Catálogo de Tintas</h2>
             <div class="crud-group">
-                <input type="text" id="newSizeInput" placeholder="Ex: 80x100">
+                <input type="text" id="newInkInput" placeholder="Ex: Vermelho 485" onkeydown="if(event.key === 'Enter') addMasterData('inks', 'newInkInput')">
+                <button class="primary" onclick="addMasterData('inks', 'newInkInput')">Add</button>
+            </div>
+            <ul class="crud-list" id="inksList"></ul>
+        </div>
+        <div class="card">
+            <h2><i data-lucide="maximize-2"></i> Tamanhos</h2>
+            <div class="crud-group">
+                <input type="text" id="newSizeInput" placeholder="Ex: 80x100" onkeydown="if(event.key === 'Enter') addMasterData('sizes', 'newSizeInput')">
                 <button class="primary" onclick="addMasterData('sizes', 'newSizeInput')">Add</button>
             </div>
             <ul class="crud-list" id="sizesList"></ul>
         </div>
         <div class="card">
-            <h2>Catálogo de Tintas</h2>
+            <h2><i data-lucide="users"></i> Operadores</h2>
             <div class="crud-group">
-                <input type="text" id="newInkInput" placeholder="Ex: Vermelho 485">
-                <button class="primary" onclick="addMasterData('inks', 'newInkInput')">Add</button>
+                <input type="text" id="newOperatorInput" placeholder="Ex: A|104 - João" onkeydown="if(event.key === 'Enter') addMasterData('operators', 'newOperatorInput')">
+                <button class="primary" onclick="addMasterData('operators', 'newOperatorInput')">Add</button>
             </div>
-            <ul class="crud-list" id="inksList"></ul>
+            <ul class="crud-list" id="operatorsList"></ul>
         </div>
     </div>
 </section>
+
+<!-- RECADO RETRÁTIL PARA O PRÓXIMO APRENDIZ -->
+<footer class="apprentice-wrapper no-print">
+    <button type="button" class="apprentice-toggle-btn" onclick="toggleApprenticeMessage()">
+        <i data-lucide="message-square"></i>
+        <span id="apprenticeToggleLabel">Ocultar recado</span>
+    </button>
+
+    <div id="apprenticeMessageBox" class="apprentice-box">
+        <div class="apprentice-box-title">
+            <i data-lucide="message-square"></i>
+            <span>Recado para o próximo Aprendiz</span>
+        </div>
+        <p>
+            <!-- ESCREVA SUA MENSAGEM ABAIXO (use <br><br> para pular parágrafo) -->
+           Sempre ter a resiliência para não desistir e a coragem para continuar, busque sempre fazer do bom e do melhor, entregue todo o seu potêncial! <br><br>
+           A efetivação é um prêmio distante e dificil, porém o aprendizado obtido na jornada vale mais do que tudo! Não deixe que ninguèm te abale nem tente te ofuscar <br><br>
+           Se adapte ao ambiente, faça do seu local de trabalho um lugar confortável. Estão sempre observando suas ações, faça tudo do melhor jeito e busque o seu reconhecimento. 
+        </p>
+        <div class="apprentice-box-sign">
+            — Gustavo Ribeiro • 2026
+        </div>
+    </div>
+</footer>
 
 </main>
 
@@ -704,6 +799,18 @@ body.light-mode .menu-btn-icon { background: #f1f5f9; }
                 <small>Passo a passo rápido de como usar.</small>
             </span>
         </button>
+
+        <button class="menu-btn" onclick="checkForUpdates()" style="margin-bottom:0;">
+            <span class="menu-btn-icon"><i data-lucide="refresh-cw"></i></span>
+            <span class="menu-btn-text">
+                Atualizar Versão do Sistema
+                <small>Busca melhorias do servidor sem apagar seus registros.</small>
+            </span>
+        </button>
+
+        <div style="text-align:center; margin-top:18px; font-size:12px; color:var(--muted);">
+            Versão 2.2 • Armazenamento Local Ativo
+        </div>
     </div>
 </div>
 
@@ -757,7 +864,6 @@ body.light-mode .menu-btn-icon { background: #f1f5f9; }
                 <h3 id="teamDivergenceChartTitle" style="margin: 0 0 15px 0; font-size: 15px; color: var(--text); text-align: center;">Medições Totais por Turma</h3>
                 <div style="position: relative; height: 200px; width: 100%;"><canvas id="teamDivergenceChart"></canvas></div>
             </div>
-            <!-- NOVO GRÁFICO: TOP 5 OPERADORES -->
             <div class="chart-container">
                 <h3 id="operatorChartTitle" style="margin: 0 0 15px 0; font-size: 15px; color: var(--text); text-align: center;">Top 5 Operadores (Totais)</h3>
                 <div style="position: relative; height: 200px; width: 100%;"><canvas id="operatorChart"></canvas></div>
@@ -845,7 +951,8 @@ body.light-mode .menu-btn-icon { background: #f1f5f9; }
         <div style="color:var(--text); line-height: 1.6; font-size: 14px;">
             <p><strong>1. Configurar:</strong> Selecione a Máquina e a Turma. Preencha o Pedido, Tamanho e adicione as Cores (Tintas).</p><br>
             <p><strong>2. Registrar:</strong> Inicie a sessão e digite o tempo da tinta no cronômetro. Clique em "Salvar Medição". Repita para todas as tintas.</p><br>
-            <p><strong>3. Dashboard:</strong> No Menu Geral você encontra gráficos automáticos de desempenho baseados nos seus registros.</p>
+            <p><strong>3. Cadastros:</strong> Na aba Cadastros você pode adicionar novos pedidos/clientes, tintas, tamanhos e operadores diretamente pelo tablet.</p><br>
+            <p><strong>4. Dashboard:</strong> No Menu Geral você encontra gráficos automáticos de desempenho baseados nos seus registros.</p>
         </div>
         <button class="primary" onclick="closeModal('helpModal')" style="width: 100%; margin-top: 25px;">Entendi!</button>
     </div>
@@ -896,7 +1003,7 @@ const defaultOperators = [
     "A|1124 - RAFAEL DE SOUZA GUARDIANO DOS REIS", "A|1227 - RENAN LUIS DA SILVA", "A|1100 - ROBSON DO CARMO COUTO", 
     "A|1115 - THIAGO BARBOSA SILVA", "A|1394 - THIAGO DOS SANTOS JERONIMO", "A|1285 - THIAGO RIBEIRO FONSECA", 
     "A|1256 - WELLINGTON RIBEIRO SILVA", 
-    "B|1222 - ALISSON OLIVEIRA DE MARINS", "B|1410 - CARLOS HENRIQUE DE CARVALHO", "B|1286 - EMANUEL FELIPE DE OLIVEIRA FONSECA", 
+    "B|1222 - ALISSON OLIVEIRA DE MARINS", "B|1410 - CARLOS HENRIQUE DE CARVALHO", 
     "B|1020 - FABIO ZANIN", "B|1188 - GABRIEL MOTA DE ALMEIDA", "B|1330 - GIAN FONSECA DE SOUZA", 
     "B|1107 - INALDO HENRIQUE DE OLIVEIRA", "B|1029 - JOSE MAURICIO GUIMARAES NOGUEIRA", "B|1030 - JULIANO DE SOUZA MENEZES", 
     "B|1213 - MACIEL RIBEIRO CORDEIRO", "B|1031 - MARCIO RIBEIRO SALES", "B|1373 - MATEUS APARECIDO PINTO", 
@@ -1008,7 +1115,6 @@ function init() {
     loadThemeAndFont(); 
     const today = new Date().toISOString().split('T')[0];
 
-    // Carregar filtros salvos (ou manter "hoje" por padrão)
     const savedStart = localStorage.getItem('val_filter_start') || today;
     const savedEnd = localStorage.getItem('val_filter_end') || today;
     const savedStatus = localStorage.getItem('val_filter_status') || 'ALL';
@@ -1022,7 +1128,6 @@ function init() {
         document.getElementById("dashStatusFilter").value = savedStatus;
     }
 
-    checkAdminAccess();
     populateMachines();
     renderMasterData();
     initCharts(); 
@@ -1033,9 +1138,39 @@ function init() {
     renderMachineRules();
     renderOrderRules();
 
+    initApprenticeMessage();
     updateClock();
     setInterval(updateClock, 1000);
     lucide.createIcons();
+}
+
+/* =========================================
+   RECADO PARA O APRENDIZ & ATUALIZAÇÃO
+========================================= */
+function initApprenticeMessage() {
+    const isHidden = localStorage.getItem('val_recado_oculto') === 'true';
+    const box = document.getElementById('apprenticeMessageBox');
+    const label = document.getElementById('apprenticeToggleLabel');
+    if (!box || !label) return;
+
+    box.classList.toggle('hidden', isHidden);
+    label.textContent = isHidden ? 'Recado para o Aprendiz' : 'Ocultar recado';
+}
+
+function toggleApprenticeMessage() {
+    const box = document.getElementById('apprenticeMessageBox');
+    const label = document.getElementById('apprenticeToggleLabel');
+    const willHide = !box.classList.contains('hidden');
+
+    box.classList.toggle('hidden', willHide);
+    label.textContent = willHide ? 'Recado para o Aprendiz' : 'Ocultar recado';
+    localStorage.setItem('val_recado_oculto', willHide ? 'true' : 'false');
+}
+
+function checkForUpdates() {
+    if (confirm("Deseja recarregar o aplicativo para buscar a versão mais recente? Seus dados salvos no tablet serão mantidos.")) {
+        window.location.reload();
+    }
 }
 
 /* =========================================
@@ -1103,12 +1238,6 @@ function switchTab(tabId, btn) {
     document.getElementById(tabId).classList.add('active');
     const targetBtn = btn || document.querySelector(`.tab-btn[onclick*="${tabId}"]`);
     if (targetBtn) targetBtn.classList.add('active');
-}
-function checkAdminAccess() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const hasAdminLink = urlParams.get('admin') === 'valgroup2026';
-    const isLocalPC = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:';
-    if (hasAdminLink || isLocalPC) { document.getElementById('adminTabBtn').style.display = 'flex'; }
 }
 
 /* =========================================
@@ -1441,7 +1570,6 @@ function initCharts() {
         } 
     });
 
-    // NOVO GRÁFICO OPERADOR (Barras Horizontais)
     operatorChart = new Chart(document.getElementById('operatorChart').getContext('2d'), { 
         type: 'bar', 
         data: { labels: [], datasets: [{ label: 'Registros', data: [], backgroundColor: '#3b82f6', borderRadius: 6 }] }, 
@@ -1471,11 +1599,10 @@ function atualizarDashboard(dadosFiltrados) {
         const turma = getTeamFromOperatorCode(r.operatorCode);
         let opName = r.operatorCode;
         if(r.operatorCode && r.operatorCode !== "-" && r.operatorCode.includes(" - ")) {
-            opName = r.operatorCode.split(' - ')[1].split(' ')[0]; // Pega o primeiro nome para o gráfico
+            opName = r.operatorCode.split(' - ')[1].split(' ')[0];
         }
 
         r.measurements.forEach(m => {
-            // APLICA O FILTRO GLOBAL AQUI
             if (statusFiltro === "OK" && m.status !== 'ok') return;
             if (statusFiltro === "NOK" && m.status === 'ok') return;
 
@@ -1499,7 +1626,6 @@ function atualizarDashboard(dadosFiltrados) {
         });
     });
 
-    // 1. Atualizar Mini Cards
     let percOk = coresLidas > 0 ? ((coresOk / coresLidas) * 100).toFixed(1) : 0; 
     let percAlert = coresLidas > 0 ? (((coresAbaixo + coresAcima) / coresLidas) * 100).toFixed(1) : 0;
 
@@ -1507,7 +1633,6 @@ function atualizarDashboard(dadosFiltrados) {
     document.getElementById("dashOk").innerHTML = `${coresOk} <span style="font-size:14px; color:var(--green); font-weight:600;">(${percOk}%)</span>`; 
     document.getElementById("dashAlerta").innerHTML = `${(coresAbaixo + coresAcima)} <span style="font-size:14px; color:var(--red); font-weight:600;">(${percAlert}%)</span>`;
 
-    // 2. Atualizar Títulos e Cores Dinâmicas
     const textColor = document.body.classList.contains('light-mode') ? '#0f172a' : '#f2f4f5';
     let textStatus = "Totais"; let barColor = '#3b82f6';
     if (statusFiltro === "OK") { textStatus = "no Padrão (OK)"; barColor = '#059669'; }
@@ -1517,7 +1642,6 @@ function atualizarDashboard(dadosFiltrados) {
     document.getElementById("teamDivergenceChartTitle").textContent = `Medições ${textStatus} por Turma`;
     document.getElementById("operatorChartTitle").textContent = `Top 5 Operadores (${textStatus})`;
 
-    // 3. Atualizar Gráficos
     if (statusChart) { 
         statusChart.data.datasets[0].data = [coresOk, coresAbaixo, coresAcima]; 
         statusChart.options.plugins.legend.labels.color = textColor; 
@@ -1542,7 +1666,13 @@ function atualizarDashboard(dadosFiltrados) {
         teamChart.options.scales.y.ticks.color = textColor; 
         teamChart.update();
     }
+
+    let datasetLabel = "Medições Totais";
+    if (statusFiltro === "OK") datasetLabel = "No Padrão (OK)";
+    else if (statusFiltro === "NOK") datasetLabel = "Fora do Padrão";
+
     if (machineChart) { 
+        machineChart.data.datasets[0].label = datasetLabel;
         machineChart.data.datasets[0].data = validMachines.map(m => maquinasContagem[m]);
         machineChart.data.datasets[0].backgroundColor = barColor; 
         machineChart.options.scales.x.ticks.color = textColor; 
@@ -1550,14 +1680,15 @@ function atualizarDashboard(dadosFiltrados) {
         machineChart.update(); 
     }
     if (teamDivergenceChart) {
+        teamDivergenceChart.data.datasets[0].label = datasetLabel;
         teamDivergenceChart.data.datasets[0].data = Object.values(turmasContagem);
         teamDivergenceChart.data.datasets[0].backgroundColor = barColor;
         teamDivergenceChart.options.scales.x.ticks.color = textColor;
         teamDivergenceChart.options.scales.y.ticks.color = textColor;
         teamDivergenceChart.update();
     }
+
     if (operatorChart) {
-        // Pegar os 5 maiores com base no filtro atual
         const sortedOps = Object.entries(operadoresContagem).sort((a,b) => b[1] - a[1]).slice(0, 5);
         operatorChart.data.labels = sortedOps.map(o => o[0]);
         operatorChart.data.datasets[0].data = sortedOps.map(o => o[1]);
@@ -1650,42 +1781,90 @@ function exportExcel() {
     const startDate = document.getElementById("historyStartDate").value; 
     const endDate = document.getElementById("historyEndDate").value;
     let filteredRecords = records; 
-    let periodoTexto = "Todo o período"; 
     let fileNameDate = new Date().toISOString().slice(0,10);
     
     if (startDate && endDate) {
         filteredRecords = records.filter(r => { const rDate = parseDateBR(r.date); return rDate >= startDate && rDate <= endDate; });
-        periodoTexto = (startDate === endDate) ? formatDateForExcel(startDate) : `${formatDateForExcel(startDate)} até ${formatDateForExcel(endDate)}`;
         fileNameDate = (startDate === endDate) ? startDate : `${startDate}_a_${endDate}`;
     }
 
     if (!filteredRecords.length) { alert("Não há registros no período selecionado para exportar."); return; }
     const sortedRecords = [...filteredRecords].sort((a, b) => Number(a.machine) - Number(b.machine));
 
-    let rowsHtml = "";
+    const headers = [
+        "Data",
+        "Hora",
+        "Máquina",
+        "Turma",
+        "Operador (Cód)",
+        "Pedido / Cliente",
+        "Tamanho",
+        "Cor Medida",
+        "Viscosidade (s)",
+        "Status"
+    ];
+
+    const rows = [headers];
+
     sortedRecords.forEach(r => {
+        const turmaLabel = getTeamFromOperatorCode(r.operatorCode) || "Não informada";
+        const opFull = (() => {
+            if (!r.operatorCode || r.operatorCode === "-") return "-";
+            const found = masterData.operators.find(o => o.includes(r.operatorCode));
+            return found && found.includes('|') ? found.split('|')[1].trim() : r.operatorCode;
+        })();
+
         if (r.measurements.length === 0) {
-            rowsHtml += `<tr><td style="text-align:center;">${r.date}</td><td style="text-align:center;">${r.time}</td><td style="text-align:center; font-weight:bold;">Máq ${r.machine}</td><td colspan="6" style="text-align:center; background-color:#fee2e2; color:#b91c1c; font-weight:bold;">${r.order}</td></tr>`;
+            rows.push([
+                r.date,
+                r.time,
+                Number(r.machine),
+                turmaLabel,
+                opFull,
+                r.order,
+                r.size,
+                "-",
+                null,
+                "Parada"
+            ]);
         } else {
             r.measurements.forEach(m => {
-                let statusText = m.status === 'ok' ? 'OK' : (m.status === 'below' ? 'Abaixo' : 'Acima');
-                let statusStyle = m.status === 'ok' ? "background-color:#d1fae5; color:#059669; font-weight:bold;" : (m.status === 'below' ? "background-color:#fef3c7; color:#d97706; font-weight:bold;" : "background-color:#fee2e2; color:#dc2626; font-weight:bold;");
-                rowsHtml += `<tr><td style="text-align:center;">${r.date}</td><td style="text-align:center;">${r.time}</td><td style="text-align:center; font-weight:bold;">Máq ${r.machine}</td><td>${r.operatorCode}</td><td>${r.order}</td><td style="text-align:center;">${r.size}</td><td style="text-align:center;">${m.color}</td><td style="text-align:center; font-weight:bold;">${m.value.toFixed(1).replace(".", ",")}</td><td style="text-align:center; ${statusStyle}">${statusText}</td></tr>`;
+                const statusText = m.status === 'ok' ? 'OK' : (m.status === 'below' ? 'Abaixo' : 'Acima');
+                rows.push([
+                    r.date,
+                    r.time,
+                    Number(r.machine),
+                    turmaLabel,
+                    opFull,
+                    r.order,
+                    r.size,
+                    m.color,
+                    Number(m.value.toFixed(1)),
+                    statusText
+                ]);
             });
         }
     });
 
-    const dataGeracao = `${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR')}`;
-    const tableHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"></head><body><table border="1" style="border-collapse: collapse; font-family: Inter, sans-serif; font-size: 14px;"><thead><tr><th colspan="9" style="background-color: #059669; color: #ffffff; font-size: 22px; height: 50px; text-align: center; vertical-align: middle;">RELATÓRIO DE VISCOSIDADE DE TINTAS - VALGROUP</th></tr><tr><th colspan="9" style="background-color: #e4e6e9; color: #333333; font-size: 14px; height: 30px; text-align: center; vertical-align: middle;">Período de Extração: ${periodoTexto} | Documento gerado no sistema em: ${dataGeracao}</th></tr><tr style="background-color: #1a1d20; color: #ffffff; height: 35px;"><th style="width: 100px; text-align:center;">Data</th><th style="width: 80px; text-align:center;">Hora</th><th style="width: 100px; text-align:center;">Máquina</th><th style="width: 250px; text-align:left;">Operador (Cód)</th><th style="width: 180px; text-align:left;">Pedido / Cliente</th><th style="width: 100px; text-align:center;">Tamanho</th><th style="width: 180px; text-align:center;">Cor Medida</th><th style="width: 120px; text-align:center;">Viscosidade (s)</th><th style="width: 120px; text-align:center;">Status</th></tr></thead><tbody>${rowsHtml}</tbody></table></body></html>`;
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.aoa_to_sheet(rows);
 
-    const blob = new Blob([tableHtml], { type: "application/vnd.ms-excel" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a"); 
-    link.href = url; 
-    link.download = `Relatorio_Viscosidade_${fileNameDate}.xls`; 
-    link.click(); 
-    URL.revokeObjectURL(url);
-    setTimeout(() => { alert("✅ Planilha Excel gerada e baixada com sucesso!"); }, 800);
+    ws['!cols'] = [
+        { wch: 12 }, // Data
+        { wch: 10 }, // Hora
+        { wch: 10 }, // Máquina
+        { wch: 14 }, // Turma
+        { wch: 34 }, // Operador (Cód)
+        { wch: 24 }, // Pedido / Cliente
+        { wch: 12 }, // Tamanho
+        { wch: 24 }, // Cor Medida
+        { wch: 16 }, // Viscosidade (s)
+        { wch: 12 }  // Status
+    ];
+
+    XLSX.utils.book_append_sheet(wb, ws, "Viscosidade");
+    XLSX.writeFile(wb, `Relatorio_Viscosidade_${fileNameDate}.xlsx`);
+    setTimeout(() => { alert("✅ Planilha .xlsx gerada e baixada com sucesso!"); }, 400);
 }
 </script>
 
